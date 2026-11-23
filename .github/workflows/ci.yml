@@ -57,3 +57,28 @@ jobs:
           docker logs msp-nc | tail -50 || true
       - name: Paket bauen
         run: tools/paket.sh
+
+  # Nur im Fork, nicht Teil von Upstream-PRs: gitleaks, TruffleHog, Trivy, Semgrep.
+  # Semgrep blockiert nur neue Funde. Gepinnt auf den Commit des Release-Tags.
+  security:
+    uses: studio-prisma/github-config-security-workflow/.github/workflows/security.yml@346fbc812810930cf8916ba683ceab0b1dbef033 # v1.0.1
+    with:
+      semgrep-rules: "p/php p/javascript p/security-audit"
+
+  # Nicht umbenennen. "Gate" sammelt alle Jobs.
+  gate:
+    name: Gate
+    runs-on: ubuntu-latest
+    needs: [php, nextcloud, security]
+    if: always()
+    steps:
+      - name: Fail unless every job succeeded
+        if: >-
+          contains(needs.*.result, 'failure') ||
+          contains(needs.*.result, 'cancelled') ||
+          contains(needs.*.result, 'skipped')
+        env:
+          RESULTS: ${{ toJSON(needs) }}
+        run: |
+          echo "$RESULTS"
+          exit 1
