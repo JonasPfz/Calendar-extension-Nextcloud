@@ -6,16 +6,13 @@ Nur die jeweils neueste veröffentlichte Version bekommt Sicherheitsfixes.
 
 ## Lücke melden
 
-Bitte **nicht** als öffentliches Issue, sondern über
-[GitHub Private Vulnerability Reporting](https://github.com/JonasPfz/Calendar-extension-Nextcloud/security/advisories/new)
-(Reiter „Security“ → „Report a vulnerability“). Die Meldung ist nur für die
-Maintainer sichtbar.
+Dieses Repository ist ein Fork für Beiträge. Veröffentlicht wird die App im Original
+[RalfPfitzner/Calendar-extension-Nextcloud](https://github.com/RalfPfitzner/Calendar-extension-Nextcloud).
+Sicherheitslücken bitte dort melden, **nicht** als öffentliches Issue, sondern über den
+Reiter „Security“ des Originals.
 
 Hilfreich sind: betroffene Version, was ein Angreifer erreicht (z. B. Zugriff auf
 fremde Kalendertermine), und Schritte zum Nachstellen.
-
-Rückmeldung innerhalb von 7 Tagen, Einschätzung innerhalb von 30. Das ist ein
-ehrenamtlich gepflegtes Projekt, keine Firma mit Bereitschaftsdienst.
 
 ## Im Scope
 
