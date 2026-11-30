@@ -5,6 +5,10 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    # Neue Versionen erst nach 14 Tagen vorschlagen: kompromittierte Pakete werden meist
+    # innerhalb weniger Tage zurückgezogen. Sicherheitsupdates kommen weiterhin sofort.
+    cooldown:
+      default-days: 14
     groups:
       # Patch- und Minor-Updates je Bereich in einem PR; Hauptversionen kommen einzeln
       kleine-updates:
@@ -24,6 +28,10 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    # Neue Versionen erst nach 14 Tagen vorschlagen: kompromittierte Pakete werden meist
+    # innerhalb weniger Tage zurückgezogen. Sicherheitsupdates kommen weiterhin sofort.
+    cooldown:
+      default-days: 14
     groups:
       kleine-updates:
         update-types: ["minor", "patch"]
@@ -35,6 +43,10 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    # Neue Versionen erst nach 14 Tagen vorschlagen: kompromittierte Pakete werden meist
+    # innerhalb weniger Tage zurückgezogen. Sicherheitsupdates kommen weiterhin sofort.
+    cooldown:
+      default-days: 14
     groups:
       kleine-updates:
         update-types: ["minor", "patch"]
