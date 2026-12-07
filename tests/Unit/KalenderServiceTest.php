@@ -100,6 +100,19 @@ class KalenderServiceTest extends TestCase {
 		return array_column($liste['termine'], 'objekt');
 	}
 
+	public function testZeitraumOhneVonBeginntHeuteOhneVergangeneTermine(): void {
+		// Wunsch vom 02.12.2026: ohne Angabe keine vergangenen Termine (bis 1.2.0: ab 30 Tagen vor heute).
+		$zone = new \DateTimeZone('Europe/Berlin');
+		[$von, $bis] = KalenderService::zeitraum(null, null);
+		$this->assertEquals(new \DateTimeImmutable('today', $zone), $von);
+		$this->assertEquals($von->modify('+13 months'), $bis);
+		// Nur „Bis“ angegeben: „Von“ ist trotzdem heute.
+		$inEinemMonat = new \DateTimeImmutable('today +30 days', $zone);
+		[$von, $bis] = KalenderService::zeitraum('', $inEinemMonat->format('Y-m-d'));
+		$this->assertEquals(new \DateTimeImmutable('today', $zone), $von);
+		$this->assertEquals($inEinemMonat->modify('+1 day'), $bis);
+	}
+
 	public function testDefekterTerminLaesstDieListeNichtScheitern(): void {
 		$service = $this->service();
 		$this->objekte([
