@@ -331,6 +331,7 @@ class KalenderService {
 	 */
 	private function gesperrt(int $kalenderId, string $objektUri, callable $schritt): void {
 		// md5 nur als kurzer Schlüssel (wie Nextcloud bei Dateisperren), nicht zum Schutz von irgendetwas.
+		// nosemgrep: php.lang.security.weak-crypto.weak-crypto -- kurzer Sperrschlüssel, kein Schutzzweck
 		$schluessel = self::SPERRE . md5($kalenderId . '/' . $objektUri);
 		try {
 			self::beiSperreWiederholen(fn () => $this->sperren->acquireLock($schluessel, ILockingProvider::LOCK_EXCLUSIVE, 'Kalender-Planung: Termin speichern'));
