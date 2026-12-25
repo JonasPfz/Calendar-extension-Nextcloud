@@ -1,0 +1,4 @@
+# Änderungen an CI und an Dateien, die einem Agenten Anweisungen geben, sieht ein Mensch an.
+/.github/   @JonasPfz
+/.claude/   @JonasPfz
+/CLAUDE.md  @JonasPfz

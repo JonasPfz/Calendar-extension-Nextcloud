@@ -10,7 +10,7 @@ Was im Repo liegt, prüft die CI. Diese Punkte liegen in den GitHub-Einstellunge
 | Dependabot security updates | nicht sichtbar | an (ergänzt die wöchentlichen Update-PRs um sofortige Advisories) | Settings → Security → Dependabot |
 | Secret scanning + Push protection | nicht sichtbar | an (für öffentliche Repos kostenlos) | Settings → Security → Secret scanning |
 | Merge-Methoden | nicht sichtbar | nur Squash und Rebase, kein Merge-Commit; Branch nach Merge löschen | Settings → General → Pull Requests |
-| Ruleset „Protect“ | aktiv auf allen Branches: kein Löschen, kein Force-Push, lineare History, PR-Pflicht ohne Reviews | zusätzlich: Pflicht-Check `gate`, `merge` aus den erlaubten Methoden raus | Settings → Rules → Rulesets |
+| Ruleset „Protect“ | aktiv auf allen Branches: kein Löschen, kein Force-Push, lineare History, PR-Pflicht ohne Reviews | zusätzlich: Pflicht-Check `Gate`, `merge` aus den erlaubten Methoden raus | Settings → Rules → Rulesets |
 | Tag-Schutz `v*` | keiner | Tags nicht löschbar, nicht verschiebbar, **anlegen nur durch Admins** (Ralf) | ebenda, neues Ruleset |
 | Umgebung `release` | entsteht beim ersten Release-Lauf ohne Schutz | Pflicht-Prüfer Ralf, nur Tags `v*`: Der Job `veroeffentlichen` (Schreib- und Signaturrechte) wartet auf die Freigabe | Settings → Environments → release |
 | Release-Attestierung | keine | kommt mit dem Release-Workflow ab dem nächsten Tag | nichts zu tun |
@@ -69,7 +69,7 @@ gh api -X PUT "repos/$REPO/rulesets/<ID>" --input - <<'JSON'
         "required_review_thread_resolution": false } },
     { "type": "required_status_checks", "parameters": {
         "strict_required_status_checks_policy": true,
-        "required_status_checks": [ { "context": "gate", "integration_id": 15368 } ] } }
+        "required_status_checks": [ { "context": "Gate", "integration_id": 15368 } ] } }
   ]
 }
 JSON
@@ -78,7 +78,7 @@ JSON
 Hinweise dazu:
 
 - Das bestehende Ruleset gilt für **alle** Branches (`~ALL`) und enthält `creation`. Damit kann niemand, auch der Besitzer nicht, einen neuen Branch im Repo anlegen; Arbeit läuft nur noch über Forks. Falls das nicht Absicht ist: Bedingung auf `~DEFAULT_BRANCH` setzen wie oben, dann sind Feature-Branches im Repo wieder möglich.
-- `gate` ist der Sammel-Job aus `ci.yml`. Er muss **einmal gelaufen** sein, bevor GitHub ihn als Check kennt; nach dem Merge des PRs, der ihn einführt, ist das der Fall. `integration_id: 15368` ist GitHub Actions.
+- `Gate` ist der Anzeigename des Sammel-Jobs `gate` aus `ci.yml`. Er muss **einmal gelaufen** sein, bevor GitHub ihn als Check kennt; nach dem Merge des PRs, der ihn einführt, ist das der Fall. `integration_id: 15368` ist GitHub Actions.
 - `required_approving_review_count: 0` heißt: PR-Pflicht, aber kein zweiter Mensch nötig. CI und Diff sind trotzdem sichtbar, bevor etwas auf `main` landet.
 
 Tag-Schutz:

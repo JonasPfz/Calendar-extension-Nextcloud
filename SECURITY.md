@@ -12,7 +12,7 @@ Korrekturen gibt es nur für die jeweils neueste Version der App (siehe `CHANGEL
 
 ## Eine Lücke melden
 
-Über **[GitHub Security Advisories](https://github.com/RalfPfitzner/Calendar-extension-Nextcloud/security/advisories/new)** („Report a vulnerability“ im Reiter „Security“), das ist privat. Kein öffentliches Issue für eine vermutete Lücke. Falls die private Meldung einmal nicht geht, eine Mail an die Adresse im Feld `author` von `appinfo/info.xml` mit der Bitte um einen vertraulichen Kanal; darin noch keine Details.
+Über **[GitHub Security Advisories](https://github.com/JonasPfz/Calendar-extension-Nextcloud/security/advisories/new)** („Report a vulnerability“ im Reiter „Security“), das ist privat. Kein öffentliches Issue für eine vermutete Lücke. Falls die private Meldung einmal nicht geht, eine Mail an die Adresse im Feld `author` von `appinfo/info.xml` mit der Bitte um einen vertraulichen Kanal; darin noch keine Details.
 
 Pakete aus den Releases sind attestiert. Ob ein Paket aus diesem Repository stammt, zeigt `gh attestation verify calendar_planning-<version>.tar.gz --repo RalfPfitzner/Calendar-extension-Nextcloud`; die SHA-256 steht in den Release-Notes.
 

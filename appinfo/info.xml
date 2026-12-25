@@ -10,7 +10,7 @@
 	<author mail="ralfpfitzner@googlemail.com">Ralf Pfitzner</author>
 	<namespace>CalendarPlanning</namespace>
 	<category>office</category>
-	<bugs>https://github.com/RalfPfitzner/Calendar-extension-Nextcloud/issues</bugs>
+	<bugs>https://github.com/JonasPfz/Calendar-extension-Nextcloud/issues</bugs>
 	<dependencies>
 		<nextcloud min-version="34" max-version="35"/>
 	</dependencies>

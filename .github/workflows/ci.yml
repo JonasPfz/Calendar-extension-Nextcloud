@@ -176,10 +176,12 @@ jobs:
         if: matrix.nextcloud == '35.0.3'
         run: tools/paket.sh
 
-  # Ein Pflicht-Check für alle Jobs. Wer einen Branch-Schutz einrichtet, verlangt nur „gate“;
+  # Ein Pflicht-Check für alle Jobs. Wer einen Branch-Schutz einrichtet, verlangt nur „Gate“;
   # die Matrix darf sich dann ändern, ohne den Schutz nachzuziehen. `if: always()` ist nötig,
   # sonst läuft der Job bei einem Fehlschlag gar nicht und der Check bleibt ewig „ausstehend“.
   gate:
+    # Der Anzeigename ist der Check, den das Ruleset für main verlangt. Nicht umbenennen.
+    name: Gate
     runs-on: ubuntu-latest
     timeout-minutes: 5
     needs: [php, api, npm-audit, actionlint, geheimnisse, abhaengigkeiten, nextcloud]
