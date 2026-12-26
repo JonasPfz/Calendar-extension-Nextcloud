@@ -3,7 +3,9 @@ name: CI
 on:
   push:
     branches: [main]
+  # Entwürfe laufen nicht, geprüft wird ab „bereit zum Review“ (ready_for_review).
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
   # Der Release-Workflow ruft die CI vor dem Bauen des Pakets auf
   workflow_call:
 
@@ -16,6 +18,7 @@ concurrency:
 
 jobs:
   php:
+    if: ${{ github.event.pull_request.draft != true }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -41,6 +44,7 @@ jobs:
   # Passt die App zu den Schnittstellen jeder unterstützten Nextcloud-Version? (PHPStan gegen nextcloud/ocp
   # in genau dieser Version plus die genutzten Klassen aus apps/dav)
   api:
+    if: ${{ github.event.pull_request.draft != true }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     strategy:
@@ -65,6 +69,7 @@ jobs:
 
   # Laufzeit-Abhängigkeiten des Bundles gegen bekannte Schwachstellen, bei jedem Lauf statt nur wöchentlich
   npm-audit:
+    if: ${{ github.event.pull_request.draft != true }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -79,6 +84,7 @@ jobs:
   # Zugangsdaten in der ganzen Git-History suchen (Ersatz für Secret Scanning, STANDARDS A3).
   # Erfundene Testwerte mit Fingerprint in .gitleaksignore
   geheimnisse:
+    if: ${{ github.event.pull_request.draft != true }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -94,6 +100,7 @@ jobs:
 
   # Die Workflow-Dateien selbst prüfen: Syntax, Ausdrücke, Shell in run-Schritten
   actionlint:
+    if: ${{ github.event.pull_request.draft != true }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -109,7 +116,7 @@ jobs:
 
   # Neue oder geänderte Abhängigkeiten eines Pull Requests gegen die GitHub-Advisory-Datenbank prüfen
   abhaengigkeiten:
-    if: github.event_name == 'pull_request'
+    if: ${{ github.event.pull_request.draft != true && github.event_name == 'pull_request' }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -122,6 +129,7 @@ jobs:
 
   # Echte Nextcloud mit Kalender-App in Docker, Browser-Tests mit Playwright, je unterstützter Hauptversion
   nextcloud:
+    if: ${{ github.event.pull_request.draft != true }}
     runs-on: ubuntu-latest
     timeout-minutes: 25
     strategy:
@@ -181,11 +189,12 @@ jobs:
   # sonst läuft der Job bei einem Fehlschlag gar nicht und der Check bleibt ewig „ausstehend“.
   gate:
     # Der Anzeigename ist der Check, den das Ruleset für main verlangt. Nicht umbenennen.
-    name: Gate
+    # In Entwürfen anderer Name: ein übersprungenes „Gate“ darf nicht als bestanden zählen.
+    name: ${{ github.event.pull_request.draft && 'Gate (Entwurf)' || 'Gate' }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     needs: [php, api, npm-audit, actionlint, geheimnisse, abhaengigkeiten, nextcloud]
-    if: always()
+    if: ${{ always() && github.event.pull_request.draft != true }}
     steps:
       # Jeder Job muss erfolgreich sein. Ausnahme: abhaengigkeiten (dependency-review) läuft nur bei Pull Requests,
       # bei push und workflow_call ist „skipped“ dort richtig. Ohne den Job in `needs` blockierte ein Fund nicht.
